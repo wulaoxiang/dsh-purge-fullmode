@@ -1,0 +1,4 @@
+﻿node_modules
+*.log
+.fullmode.bak
+*.prev

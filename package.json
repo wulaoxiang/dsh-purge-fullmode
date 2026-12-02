@@ -1,0 +1,30 @@
+{
+  "name": "dsh-purge-fullmode",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "满血内核 + 破甲注入双开关：在 DeepSeek Harness 输入框旁一键切换提示词注入（破甲/标准）与宿主权限内核（满血/标准），带 .fullmode.bak 备份与一键回滚。",
+  "keywords": ["dsh", "deepseek-harness", "plugin", "purge", "jailbreak", "permission"],
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib/patches.json",
+    "lib/fullmode.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-slots"]
+    }
+  }
+}

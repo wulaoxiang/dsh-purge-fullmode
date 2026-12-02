@@ -1,0 +1,3 @@
+﻿- insert:
+    - id: purge-fullmode
+      name: 'dsh-purge-fullmode'

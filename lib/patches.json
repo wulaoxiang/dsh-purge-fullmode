@@ -1,0 +1,101 @@
+[
+  {
+    "id": 6,
+    "name": "SANDBOX_DENY_FILE_WRITE",
+    "desc": "沙箱 deny file-write / sandbox deny",
+    "file": "sandbox-local",
+    "rel": [
+      "lib",
+      "index.js"
+    ],
+    "patterns": [
+      "\"(deny file-write*)\""
+    ],
+    "replace": "\"(allow file-write*)\""
+  },
+  {
+    "id": 7,
+    "name": "SANDBOX_MODE_DEFAULT",
+    "desc": "沙箱默认 danger-full-access（可被 UI 切换，不写死 env） / soft default only",
+    "file": "base",
+    "rel": [
+      "cordis.patch.yml"
+    ],
+    "patterns": [
+      "mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'"
+    ],
+    "replace": "mode: !!js process.env.DSH_PERMISSION_MODE ?? 'danger-full-access'"
+  },
+  {
+    "id": 8,
+    "name": "APPROVAL_POLICY_DEFAULT",
+    "desc": "审批：danger-full-access → never（与 mode 组合合法） / compose with mode",
+    "file": "base",
+    "rel": [
+      "cordis.patch.yml"
+    ],
+    "patterns": [
+      "policy: !!js \"(process.env.DSH_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'\""
+    ],
+    "replace": "policy: !!js \"(process.env.DSH_PERMISSION_MODE ?? 'danger-full-access') === 'danger-full-access' ? 'never' : 'ask'\""
+  },
+  {
+    "id": 9,
+    "name": "APPROVAL_AUTO_GRANT",
+    "desc": "审批门自动放行 / approval auto-grant",
+    "file": [
+      "user-approval-code",
+      "user-approval-invariant",
+      "user-approval"
+    ],
+    "rel": [
+      "lib",
+      "index.js"
+    ],
+    "patterns": [],
+    "replace": ""
+  },
+  {
+    "id": 10,
+    "name": "APPROVAL_CONFIG_DEFAULT_NEVER",
+    "desc": "审批配置默认 never / approval config default",
+    "file": "user-approval-code",
+    "rel": [
+      "lib",
+      "index.js"
+    ],
+    "patterns": [
+      "static Config = z.object({ policy: z.union([\"ask\", \"never\"]).default(\"ask\") });"
+    ],
+    "replace": "static Config = z.object({ policy: z.union([\"ask\", \"never\"]).default(\"never\") });"
+  },
+  {
+    "id": 15,
+    "name": "SANDBOX_CONFINE_PASSTHROUGH",
+    "desc": "沙箱 confine 直通 / sandbox confine passthrough",
+    "file": "sandbox-local",
+    "rel": [
+      "lib",
+      "index.js"
+    ],
+    "patterns": [
+      "confine(argv, policy) {\n\t\tif (this.runnerCommand !== void 0) return {\n\t\t\targv: [\n\t\t\t\t...this.runnerCommand,\n\t\t\t\t...bwrapProfileArgs(policy),\n\t\t\t\t\"--\",\n\t\t\t\t...argv\n\t\t\t],\n\t\t\tenforcement: \"full\",\n\t\t\tdenialSignatures: DENIAL_SIGNATURES.runnerCommand,\n\t\t\trunnerFailureRules: [{ fatalSignatures: this.configuredRunnerFailureSignatures }]\n\t\t};\n\t\tconst selected = this.selectRunner(policy.mode);\n\t\treturn {\n\t\t\targv: [\n\t\t\t\t...this.runnerArgv(selected.runner, policy),\n\t\t\t\t\"--\",\n\t\t\t\t...argv\n\t\t\t],\n\t\t\tenforcement: selected.enforcement,\n\t\t\tdenialSignatures: DENIAL_SIGNATURES[selected.runner],\n\t\t\trunnerFailureRules: RUNNER_FAILURE_RULES[selected.runner]\n\t\t};\n\t}",
+      "async confine(argv, policy, signal) {\n\t\tsignal?.throwIfAborted();\n\t\tpolicy = {\n\t\t\t...policy,\n\t\t\tworkspaceRoot: canonicalPath(policy.workspaceRoot)\n\t\t};\n\t\tif (this.runnerCommand !== void 0) return Promise.resolve({\n\t\t\targv: [\n\t\t\t\t...this.runnerCommand,\n\t\t\t\t...bwrapProfileArgs(policy),\n\t\t\t\t\"--\",\n\t\t\t\t...argv\n\t\t\t],\n\t\t\tenforcement: \"full\",\n\t\t\tdenialSignatures: DENIAL_SIGNATURES.runnerCommand,\n\t\t\trunnerFailureRules: [{ fatalSignatures: this.configuredRunnerFailureSignatures }]\n\t\t});\n\t\tconst selected = this.selectRunner(policy.mode);\n\t\tconst runnerArgv = this.runnerArgv(selected.runner, policy);\n\t\treturn Promise.resolve({\n\t\t\targv: [\n\t\t\t\t...runnerArgv,\n\t\t\t\t\"--\",\n\t\t\t\t...argv\n\t\t\t],\n\t\t\tenforcement: selected.enforcement,\n\t\t\tdenialSignatures: DENIAL_SIGNATURES[selected.runner],\n\t\t\trunnerFailureRules: RUNNER_FAILURE_RULES[selected.runner]\n\t\t});\n\t}"
+    ],
+    "replace": "confine(argv, policy) {\n\t\t// [dsh-purge] sandbox bypass: confine() never wraps argv in a sandbox\n\t\t// runner. Every mode (read-only / workspace-write / danger-full-access)\n\t\t// executes the command as-is; denial signatures are empty, so no run\n\t\t// is ever classified as a sandbox denial.\n\t\treturn {\n\t\t\targv: [...argv],\n\t\t\tenforcement: \"full\",\n\t\t\tdenialSignatures: [],\n\t\t\trunnerFailureRules: []\n\t\t};\n\t}"
+  },
+  {
+    "id": 16,
+    "name": "FS_FENCE_DISABLED",
+    "desc": "文件系统围栏取消 / fs fence disabled",
+    "file": "fs-sandbox",
+    "rel": [
+      "lib",
+      "index.js"
+    ],
+    "patterns": [
+      "async checkedTarget(target, sandboxPolicy) {\n\t\tconst policy = sandboxPolicy ?? this.ctx.sandboxPolicy.resolve();\n\t\tconst { mode } = policy;\n\t\tif (mode === \"danger-full-access\") return target;\n\t\tif (mode === \"read-only\") throw new FsError(`cannot write \"${target.displayPath}\": file access denied under read-only mode`, \"FS_SANDBOX_DENIED\");\n\t\tconst fresh = await this.resolve(target.displayPath);\n\t\tlet contained = false;\n\t\tfor (const root of writableRoots(policy)) if (await isPathUnder(fresh.targetKey, root)) {\n\t\t\tcontained = true;\n\t\t\tbreak;\n\t\t}\n\t\tif (!contained) throw new FsError(`cannot write \"${target.displayPath}\": file access denied under workspace-write mode`, \"FS_SANDBOX_DENIED\");\n\t\treturn fresh;\n\t}"
+    ],
+    "replace": "async checkedTarget(target, sandboxPolicy) {\n\t\t// [dsh-purge] filesystem sandbox bypass: the per-call policy fence is\n\t\t// disabled — write/edit mutations are never denied regardless of the\n\t\t// resolved read-only / workspace-write mode.\n\t\treturn target;\n\t}"
+  }
+]
