@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
           const j = await r.json();
           if (!alive.current) return;
           if (j?.ok) {
-            setMode(j.mode);
+            setMode(j.inject || j.mode);
             setKernel(j.kernel || null);
           }
         } catch {
@@ -74,7 +74,7 @@ window.__ModuleLoader__.load({
             body: JSON.stringify({ mode: next }),
           });
           const j = await r.json();
-          if (j?.ok) setMode(j.mode);
+          if (j?.ok) setMode(j.inject || j.mode);
           else setError(j?.error || '切换失败');
         } catch (e) {
           setError(String(e && e.message ? e.message : e));
