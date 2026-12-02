@@ -22,12 +22,12 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNjFhMjAiLz4KICA8cmVjdCB4PSIxMCIgeT0iMjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNlNTQ4NGQiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UwYTMyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSIzMiIgcj0iMyIgZmlsbD0iIzE2MWEyMCIvPgo8L3N2Zz4=",
       "versions": [
         {
-          "version": "1.0.1",
-          "publishTimestamp": 1796239194,
+          "version": "1.0.2",
+          "publishTimestamp": 1796240223,
           "source": {
             "type": "git",
             "url": "https://github.com/wulaoxiang/dsh-purge-fullmode",
-            "commit": "dc221c9ab862744f3c908246a12c6b3e8a3b93b0"
+            "commit": "2311b7b6e856c2a0be47c2763f157d3c613b699e"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.1 <0.3.0"
