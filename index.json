@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "title": {
+    "en": "wulaoxiang DSH plugins",
+    "zh": "老夏的 DSH 插件源"
+  },
+  "description": {
+    "en": "Purge fullmode: prompt-injection and host-permission switches in the composer.",
+    "zh": "破甲 + 满血双开关：输入框旁一键切换提示词注入与宿主权限内核。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-purge-fullmode",
+      "title": {
+        "en": "Purge Fullmode",
+        "zh": "破甲 + 满血双开关"
+      },
+      "description": {
+        "en": "Two chips in the composer: instant jailbreak-prompt toggle and a restarted full-permission kernel switch, both with .fullmode.bak backup and one-click revert.",
+        "zh": "输入框两颗胶囊：破甲注入即时切换（下一句生效），满血内核一键开合（重启生效），带 .fullmode.bak 备份与一键回滚。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNjFhMjAiLz4KICA8cmVjdCB4PSIxMCIgeT0iMjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNlNTQ4NGQiLz4KICA8cmVjdCB4PSIzNCIgeT0iMjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UwYTMyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSIzMiIgcj0iMyIgZmlsbD0iIzE2MWEyMCIvPgo8L3N2Zz4=",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1796239194,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/wulaoxiang/dsh-purge-fullmode",
+            "commit": "dc221c9ab862744f3c908246a12c6b3e8a3b93b0"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.1 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
