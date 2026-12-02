@@ -1,6 +1,6 @@
 ﻿{
   "name": "dsh-purge-fullmode",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "type": "module",
   "description": "满血内核 + 破甲注入双开关：在 DeepSeek Harness 输入框旁一键切换提示词注入（破甲/标准）与宿主权限内核（满血/标准），带 .fullmode.bak 备份与一键回滚。",
